@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Boda - Elizabeth & Rodolfo</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-gold: #c5a059;
+            --dark-gold: #9e7d3b;
+            --light-gold: #f4ece1;
+            --dark-blue: #111d2b;
+            --soft-white: #fcfbf9;
+            --text-dark: #2c2c2c;
+            --text-muted: #666666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--soft-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Control Flotante de Audio */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--dark-blue);
+            border: 1px solid var(--primary-gold);
+            color: var(--primary-gold);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+            background: var(--primary-gold);
+            color: var(--dark-blue);
+        }
+
+        .music-control i {
+            font-size: 1.2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            background: linear-gradient(rgba(17, 29, 43, 0.5), rgba(17, 29, 43, 0.6)), 
+                        url('https://scontent.fpbc2-3.fna.fbcdn.net/v/t39.30808-6/762892917_27963947229902030_1787191235456482809_n.jpg?stp=dst-jpg_tt6&cstp=mx1253x832&ctp=p180x540&_nc_cat=105&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeHIq9VSwgI-0XNkPsB7hU8-AzECLIXOJO0DMQIshc4k7bPcn9j6pJ7tjZKSe1aoBQE9GMwrUzKnBOJXfrXJUuTd&_nc_ohc=1XgF65ve10YQ7kNvwFenTF3&_nc_oc=Adrc8MwqpVLD_kFJnyc8Xj7Q9owKaXq805eb7tJgYy0pnGh2BD_bVRFQmD2F3iu0Mz7BAo2fW7RFbrP_Ec0-XvSv&_nc_zt=23&_nc_ht=scontent.fpbc2-3.fna&_nc_gid=ixnbXOjK2MSqoFgQ3lX1Hw&_nc_ss=782a8&oh=00_AQGDoywXQw7vwMyiFC3YL1mk7vNgDAWDMCMXburjTgi6CQ&oe=6A7F14EF') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #ffffff;
+            padding: 20px;
+        }
+
+        .hero-content {
+            border: 1px solid rgba(197, 160, 89, 0.6);
+            padding: 40px 20px;
+            max-width: 700px;
+            width: 100%;
+            background: rgba(17, 29, 43, 0.3);
+            backdrop-filter: blur(3px);
+            border-radius: 4px;
+        }
+
+        .hero-subtitle {
+            font-size: 0.9rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--primary-gold);
+            margin-bottom: 15px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .hero-title span {
+            color: var(--primary-gold);
+            font-style: normal;
+        }
+
+        .hero-date {
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 15px;
+            font-weight: 300;
+        }
+
+        /* Countdown Timer */
+        .countdown-container {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(197, 160, 89, 0.4);
+            padding: 10px;
+            min-width: 65px;
+            border-radius: 4px;
+        }
+
+        .countdown-number {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary-gold);
+        }
+
+        .countdown-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Sections General */
+        section {
+            padding: 70px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 40px;
+        }
+
+        .section-header i {
+            color: var(--primary-gold);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            color: var(--dark-blue);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 400;
+        }
+
+        .gold-divider {
+            width: 60px;
+            height: 2px;
+            background-color: var(--primary-gold);
+            margin: 15px auto 0;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            font-style: italic;
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            padding: 40px 20px;
+            border-top: 1px solid var(--light-gold);
+        }
+
+        /* Padrinos Section */
+        .padrinos-section {
+            background-color: #ffffff;
+            padding: 50px 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border: 1px solid var(--light-gold);
+            margin-bottom: 40px;
+        }
+
+        .padrinos-title {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--dark-gold);
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .padrino-name {
+            font-size: 1.6rem;
+            color: var(--dark-blue);
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        /* Location Cards */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .event-card {
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--light-gold);
+            transition: transform 0.3s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .event-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .event-content {
+            padding: 30px 20px;
+        }
+
+        .event-time {
+            color: var(--primary-gold);
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .event-title {
+            font-size: 1.8rem;
+            color: var(--dark-blue);
+            margin-bottom: 10px;
+        }
+
+        .event-address {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            min-height: 50px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--dark-blue);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--dark-blue);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--dark-blue);
+        }
+
+        .btn-gold {
+            background-color: var(--primary-gold);
+            border-color: var(--primary-gold);
+        }
+
+        .btn-gold:hover {
+            background-color: transparent;
+            color: var(--dark-gold);
+        }
+
+        /* Gift & Dress Code Section */
+        .info-box {
+            background: #ffffff;
+            padding: 35px 25px;
+            border-radius: 8px;
+            border: 1px dashed var(--primary-gold);
+            margin-bottom: 30px;
+        }
+
+        .bank-card {
+            background: var(--soft-white);
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 20px;
+            display: inline-block;
+            border: 1px solid var(--light-gold);
+        }
+
+        .bank-card p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark-blue);
+            letter-spacing: 1px;
+        }
+
+        /* RSVP Section */
+        .rsvp {
+            background: linear-gradient(rgba(17, 29, 43, 0.85), rgba(17, 29, 43, 0.85)), 
+                        url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80&w=1920') center/cover fixed;
+            color: #ffffff;
+            border-radius: 8px;
+            padding: 60px 20px;
+            max-width: 860px;
+        }
+
+        .rsvp .section-header h2 {
+            color: #ffffff;
+        }
+
+        .rsvp-deadline {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: var(--light-gold);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 20px;
+            background: var(--dark-blue);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.85rem;
+        }
+
+        footer h3 {
+            color: var(--primary-gold);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .countdown-item {
+                min-width: 50px;
+            }
+            .countdown-number {
+                font-size: 1.1rem;
+            }
+            .padrino-name {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- REPRODUCTOR DE MÚSICA SUTIL DE JAZZ -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=soft-smooth-jazz-112164.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- BOTÓN FLOTANTE DE CONTROL DE MÚSICA -->
+    <button id="music-toggle" class="music-control" title="Activar/Pausar música">
+        <i class="fa-solid fa-music" id="music-icon"></i>
+    </button>
+
+    <!-- HERO / PORTADA -->
+    <header class="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">Nuestra Boda</p>
+            <h1 class="hero-title">Elizabeth <span>&</span> Rodolfo</h1>
+            <p class="hero-date">07 . Noviembre . 2026</p>
+
+            <!-- Contador Regresivo -->
+            <div class="countdown-container">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">Días</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">Horas</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">Min</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">Seg</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- FRASE -->
+    <section class="quote-section serif">
+        "Hay momentos en la vida que son inolvidables, pero compartirlos con quienes más amamos los hace eternos. Acompáñanos a celebrar el inicio del nuestro para siempre."
+    </section>
+
+    <!-- SECCIÓN DE PADRINOS -->
+    <section style="padding-top: 10px; padding-bottom: 30px;">
+        <div class="padrinos-section">
+            <h3 class="padrinos-title">Nuestros Padrinos de Velación</h3>
+            <div class="gold-divider" style="margin-bottom: 30px; margin-top: -15px;"></div>
+            
+            <p class="padrino-name serif">Sr. Juan Manuel Mario Rodriguez Madero</p>
+            <p class="padrino-name serif">Sra. Rosa Maria Morales Sevilla</p>
+            
+            <p style="color: var(--text-muted); margin-top: 20px; font-size: 0.95rem;">
+                Con su amor y guía, nos acompañan en este sagrado paso.
+            </p>
+        </div>
+    </section>
+
+    <!-- DÓNDE Y CUÁNDO -->
+    <section>
+        <div class="section-header">
+            <i class="fa-solid fa-church"></i>
+            <h2>Dónde & Cuándo</h2>
+            <div class="gold-divider"></div>
+        </div>
+
+        <div class="events-grid">
+            <!-- Ceremonia con la imagen incrustada -->
+            <div class="event-card">
+                <div class="event-img" style="background-image: url('https://scontent.fpbc2-6.fna.fbcdn.net/v/t39.30808-6/765818156_27964153076548112_5614630008628625475_n.jpg?stp=dst-jpg_tt6&cstp=mx1536x2048&ctp=p526x296&_nc_cat=107&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeGffAAfq6HtnvVJj9RsXkICKBCLrW_iwjooEIutb-LCOjou3BDkPN_XqnhCg7WCa5xU31LoHfayCizAemduakTf&_nc_ohc=yundV9IC9OwQ7kNvwEECI9l&_nc_oc=Adpw_CI1_jR-p9seRKNkv1c_Iz3h_mEYd2WZunMZzPKOAnUPW3rHsNwV6zsMW5Xdcb8KCrRrZgMfCXAomIokI3A8&_nc_zt=23&_nc_ht=scontent.fpbc2-6.fna&_nc_gid=faOmE2RF_BJu1p6eQs6wig&_nc_ss=7b2a8&oh=00_AQHP5_FCkpHoZlt4iT_H3Gp128E4D1z90-GB850n6JV3Hg&oe=6A7F3585');"></div>
+                <div class="event-content">
+                    <p class="event-time"><i class="fa-regular fa-clock"></i> 6:00 PM</p>
+                    <h3 class="event-title">Ceremonia Religiosa</h3>
+                    <p class="serif" style="font-size: 1.1rem; color: var(--dark-gold);">Templo Expiatorio De San Juan De Dios</p>
+                    <p class="event-address">Ayuntamiento Norte #19, Centro Histórico, Izúcar de Matamoros, Pue.</p>
+                    <a href="https://maps.app.goo.gl/2hrVuf8L7TWJWjzC9" target="_blank" class="btn">
+                        <i class="fa-solid fa-location-dot"></i> Ver en Google Maps
+                    </a>
+                </div>
+            </div>
+
+            <!-- Recepción -->
+            <div class="event-card">
+                <div class="event-img" style="background-image: url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=800');"></div>
+                <div class="event-content">
+                    <p class="event-time"><i class="fa-regular fa-clock"></i> 8:00 PM</p>
+                    <h3 class="event-title">Recepcion</h3>
+                    <p class="serif" style="font-size: 1.1rem; color: var(--dark-gold);">Hotel Atlanta Mirador</p>
+                    <p class="event-address">Monte Olivo 17, El Mirador, Rancho Mirador, 74570 Izúcar de Matamoros, Pue.</p>
+                    <a href="https://maps.app.goo.gl/kGn6GefzkiVEqZoC7"_blank" class="btn">
+                        <i class="fa-solid fa-location-dot"></i> Ver en Google Maps
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CÓDIGO DE VESTIMENTA Y REGALOS -->
+    <section style="padding-top: 0;">
+        <div class="events-grid">
+            <div class="info-box">
+                <i class="fa-solid fa-user-tie" style="font-size: 1.8rem; color: var(--primary-gold); margin-bottom: 10px;"></i>
+                <h3 style="font-size: 1.5rem; color: var(--dark-blue); margin-bottom: 10px;">Código de Vestimenta</h3>
+                <p style="color: var(--text-muted);">- Cóctel Relajada -</p>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 5px;">¡Queremos que te sientas cómodo y disfrutes al máximo!</p>
+            </div>
+
+            <div class="info-box">
+                <i class="fa-solid fa-gift" style="font-size: 1.8rem; color: var(--primary-gold); margin-bottom: 10px;"></i>
+                <h3 style="font-size: 1.5rem; color: var(--dark-blue); margin-bottom: 10px;">Sugerencia de Regalos</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Tu presencia es nuestro mejor regalo. Si deseas hacernos un detalle por este medio, ponemos a tu disposición nuestra cuenta bancaria:</p>
+                <div class="bank-card">
+                    <span style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">BBVA (BANCOMER)</span>
+                    <p><i class="fa-regular fa-credit-card"></i> 4152 3139 8383 8173</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RSVP / CONFIRMACIÓN -->
+    <section>
+        <div class="rsvp">
+            <div class="section-header">
+                <i class="fa-regular fa-envelope-open" style="color: var(--primary-gold);"></i>
+                <h2>Confirmación de Asistencia</h2>
+                <div class="gold-divider"></div>
+            </div>
+            <p class="rsvp-deadline">Favor de confirmar tu asistencia antes del <strong>15 de Octubre de 2026</strong></p>
+            <a href="https://wa.me/522431014802?text=¡Hola!%20Deseo%20confirmar%20mi%20asistencia%20para%20la%20boda%20de%20Elizabeth%20y%20Rodolfo." target="_blank" class="btn btn-gold">
+                <i class="fa-brands fa-whatsapp" style="font-size: 1.1rem; margin-right: 5px;"></i> Confirmar por WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h3 class="serif">Elizabeth & Rodolfo</h3>
+        <p>¡Esperamos compartir este día inolvidable contigo!</p>
+    </footer>
+
+    <!-- JAVASCRIPT: CONTADOR Y AUDIO -->
+    <script>
+        // Contador Regresivo
+        const weddingDate = new Date("Nov 7, 2026 16:00:00").getTime();
+
+        const timer = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days < 10 ? '0' + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? '0' + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? '0' + seconds : seconds;
+
+            if (distance < 0) {
+                clearInterval(timer);
+                document.querySelector(".countdown-container").innerHTML = "<p>¡Hoy es el gran día!</p>";
+            }
+        }, 1000);
+
+        // Control de Música de Fondo
+        const audio = document.getElementById("bg-music");
+        const musicBtn = document.getElementById("music-toggle");
+        const musicIcon = document.getElementById("music-icon");
+
+        // Volumen suave y sutil
+        audio.volume = 0.35;
+
+        // Intentar reproducción automática al cargar
+        window.addEventListener('load', () => {
+            const playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    musicIcon.className = "fa-solid fa-compact-disc fa-spin";
+                }).catch(() => {
+                    // Si el navegador bloquea el autoplay, se activa al primer clic del usuario
+                    const startAudioOnInteraction = () => {
+                        audio.play();
+                        musicIcon.className = "fa-solid fa-compact-disc fa-spin";
+                        document.removeEventListener('click', startAudioOnInteraction);
+                        document.removeEventListener('touchstart', startAudioOnInteraction);
+                    };
+                    document.addEventListener('click', startAudioOnInteraction);
+                    document.addEventListener('touchstart', startAudioOnInteraction);
+                });
+            }
+        });
+
+        // Toggle manual con el botón flotante
+        musicBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (audio.paused) {
+                audio.play();
+                musicIcon.className = "fa-solid fa-compact-disc fa-spin";
+            } else {
+                audio.pause();
+                musicIcon.className = "fa-solid fa-music";
+            }
+        });
+    </script>
+</body>
+</html>
